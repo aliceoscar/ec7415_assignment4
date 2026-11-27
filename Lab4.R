@@ -45,9 +45,9 @@ set.seed(100)
 # https://cran.r-project.org/web/packages/bvarsv/index.html
 
 fit <- bvar.sv.tvp(data,
-                   p = 2, # number of lags
-                   tau = 20, # TVP-BVAR estimated with 5-year training sample
-                   k_Q = 0.02,
+                   p = 1, # number of lags
+                   tau = 24, # TVP-BVAR estimated with 5-year training sample
+                   k_Q = 0.1,
                    k_W = 0.1,
                    k_S = 0.1, # scaling coefficients
                    nrep = 1000, # 1000 = value for test. Then set to 30000 
@@ -66,15 +66,14 @@ tml <- paste0(floor(time(data)), "Q", (1+4*(time(data)-floor(time(data)))))
 t <- which(tml == "1998Q1") -22
 
 # Computing the impulse response function
-png(filename = "irf_1998Q1.png", width = 600, height = 400, units = "px")
+# png(filename = "irf_new_1998Q1.png", width = 600, height = 400, units = "px")
 irf_1998 <- impulse.responses(fit,
                               impulse.variable = 3, # oil price
                               response.variable = 1, # CPI
                               nhor = 8,
                               t = t,
                               scenario = 3)$irf
-
-title(main = "Impulse response: 1998 Q1")
+# title(main = "Impulse response: 1998 Q1")
 dev.off()
 # The png() command creates a png file of the printed graph. Use dev.off() afterwards.
 
@@ -83,30 +82,30 @@ dev.off()
 t <- which(tml == "2010Q1") -22
 
 # Compute the impulse response function
-png(filename = "irf_2010Q1.png", width = 600, height = 400, units = "px")
+# png(filename = "irf_2010Q1.png", width = 600, height = 400, units = "px")
 irf_2010 <- impulse.responses(fit,
                               impulse.variable = 3, # oil price
                               response.variable = 1, # CPI
                               nhor = 8,
                               t = t,
                               scenario = 3)$irf
-title(main = "Impulse response: 2010 Q1")
-dev.off()
+# title(main = "Impulse response: 2010 Q1")
+# dev.off()
 
 # Dates for which we want IRF: 2022 Q2
 # Create an index, subtract the lost observations (2 lags + 5 years training)
 t <- which(tml == "2022Q2") - 22
 
 # Compute the impusle response function
-png(filename = "irf_2022Q2.png", width = 600, height = 400, units = "px")
+# png(filename = "irf_2022Q2.png", width = 600, height = 400, units = "px")
 irf_2022 <- impulse.responses(fit,
                               impulse.variable = 3, # oil price
                               response.variable = 1, # CPI
                               nhor = 8,
                               t = t,
                               scenario = 3)$irf
-title(main = "Impulse response: 2022 Q2")
-dev.off()
+# title(main = "Impulse response: 2022 Q2")
+# dev.off()
 
 ######### Posterior means of the standard deviation of the residuals ###########
 
@@ -141,9 +140,9 @@ sd_l_cpi <- ts(sd_cpi[,3], start = c(1995,3), frequency = 4)
 
 h1 <- ts.intersect(mean_sd_cpi, sd_u_cpi, sd_l_cpi)  
 
-png("CPI_volatility.png", width = 800, height = 600)
+# png("CPI_volatility.png", width = 800, height = 600)
 ts.plot(h1, col = c("blue","red","red"), lty = c(1,2,2))
-dev.off()
+# dev.off()
 
 # Standard deviation of GDP residuals
 # Get posterior draws
@@ -157,9 +156,9 @@ sd_l_gdp <- ts(sd_gdp[,3], start = c(1995,3), frequency = 4)
 
 h2 <- ts.intersect(mean_sd_gdp, sd_u_gdp, sd_l_gdp)  
 
-png("GDP_volatility.png", width = 800, height = 600)
+# png("GDP_volatility.png", width = 800, height = 600)
 ts.plot(h2, col = c("blue","red","red"), lty = c(1,2,2))
-dev.off()
+# dev.off()
 
 # Standard deviation of oil price residuals
 # Get posterior draws
@@ -173,6 +172,6 @@ sd_l_oilp <- ts(sd_oilp[,3], start = c(1995,3), frequency = 4)
 
 
 h2 <- ts.intersect(mean_sd_oilp, sd_u_oilp, sd_l_oilp)  
-png("Oil_volatility.png", width = 800, height = 600)
+# png("Oil_volatility.png", width = 800, height = 600)
 ts.plot(h2, col = c("blue","red","red"), lty = c(1,2,2))
-dev.off()
+# dev.off()
