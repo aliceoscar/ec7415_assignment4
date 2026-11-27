@@ -63,9 +63,9 @@ tml <- paste0(floor(time(data)), "Q", (1+4*(time(data)-floor(time(data)))))
 
 # Dates for which we want IRF: 1998 Q1
 # Create an index, subtract the lost observations (2 lags + 5 years training)
-t <- which(tml == "1998Q1") -22
+t <- which(tml == "1998Q1") -25 # p+tau, viktigt uppdatera
 
-# Computing the impulse response function
+
 # png(filename = "irf_new_1998Q1.png", width = 600, height = 400, units = "px")
 irf_1998 <- impulse.responses(fit,
                               impulse.variable = 3, # oil price
@@ -74,15 +74,15 @@ irf_1998 <- impulse.responses(fit,
                               t = t,
                               scenario = 3)$irf
 # title(main = "Impulse response: 1998 Q1")
-dev.off()
+# dev.off()
 # The png() command creates a png file of the printed graph. Use dev.off() afterwards.
 
 # Dates for which we want IRF: 2010 Q1
 # Create an index, subtract the lost observations (2 lags + 5 years training)
-t <- which(tml == "2010Q1") -22
+t <- which(tml == "2010Q1") -25
 
 # Compute the impulse response function
-# png(filename = "irf_2010Q1.png", width = 600, height = 400, units = "px")
+# png(filename = "irf_new_2010Q1.png", width = 600, height = 400, units = "px")
 irf_2010 <- impulse.responses(fit,
                               impulse.variable = 3, # oil price
                               response.variable = 1, # CPI
@@ -94,10 +94,10 @@ irf_2010 <- impulse.responses(fit,
 
 # Dates for which we want IRF: 2022 Q2
 # Create an index, subtract the lost observations (2 lags + 5 years training)
-t <- which(tml == "2022Q2") - 22
+t <- which(tml == "2022Q2") - 25
 
 # Compute the impusle response function
-# png(filename = "irf_2022Q2.png", width = 600, height = 400, units = "px")
+# png(filename = "irf_new_2022Q2.png", width = 600, height = 400, units = "px")
 irf_2022 <- impulse.responses(fit,
                               impulse.variable = 3, # oil price
                               response.variable = 1, # CPI
