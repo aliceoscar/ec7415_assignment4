@@ -61,19 +61,19 @@ fit <- bvar.sv.tvp(data,
 # Dates in string format for use below
 tml <- paste0(floor(time(data)), "Q", (1+4*(time(data)-floor(time(data)))))
 
-# Dates for which we want IRF: 1999 Q1
+# Dates for which we want IRF: 1998 Q1
 # Create an index, subtract the lost observations (2 lags + 5 years training)
-t <- which(tml == "1999Q1") -22
+t <- which(tml == "1998Q1") -22
 
 # Computing the impulse response function
-#png(filename = "irf_1999Q1.png", width = 600, height = 400, units = "px")
+# png(filename = "irf_1998Q1.png", width = 600, height = 400, units = "px")
 irf_1998 <- impulse.responses(fit,
                               impulse.variable = 3, # oil price
                               response.variable = 1, # CPI
                               nhor = 8,
                               t = t,
                               scenario = 3)$irf
- #dev.off()
+#dev.off()
 # The png() command creates a png file of the printed graph. Use dev.off() afterwards.
 
 # Dates for which we want IRF: 2010 Q1
@@ -152,7 +152,7 @@ ts.plot(h2, col = c("blue","red","red"), lty = c(1,2,2))
 # Standard deviation of oil price residuals
 # Get posterior draws
 sd_oilp <- sqrt(fit$H.draws[3, aux+2, ])
-sd_oilp <- t(apply(sd_gdp, 1, function(z) c(mean(z), 
+sd_oilp <- t(apply(sd_oil, 1, function(z) c(mean(z), 
                                            quantile(z, c(0.16, 0.84)))[c(2, 1, 3)]))
 
 mean_sd_oilp <- ts(sd_oilp[,2], start = c(1995,3), frequency = 4)
