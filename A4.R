@@ -78,10 +78,10 @@ irf_1998 <- impulse.responses(fit,
 
 # Dates for which we want IRF: 2010 Q1
 # Create an index, subtract the lost observations (2 lags + 5 years training)
-t <- which(tml == "2007Q1") -22
+t <- which(tml == "2010Q1") -22
 
 # Compute the impulse response function
-#png(filename = "irf_2007Q1.png", width = 600, height = 400, units = "px")
+# png(filename = "irf_2010Q1.png", width = 600, height = 400, units = "px")
 irf_2010 <- impulse.responses(fit,
                               impulse.variable = 3, # oil price
                               response.variable = 1, # CPI
@@ -102,7 +102,7 @@ irf_2022 <- impulse.responses(fit,
                               nhor = 8,
                               t = t,
                               scenario = 3)$irf
-#dev.off()
+# dev.off()
 
 ######### Posterior means of the standard deviation of the residuals ###########
 
@@ -134,7 +134,10 @@ sd_l_cpi <- ts(sd_cpi[,3], start = c(1995,3), frequency = 4)
 
 # Construct a dataset and plot
 h1 <- ts.intersect(mean_sd_cpi, sd_u_cpi, sd_l_cpi)  
+# png("CPI_volatility.png", width = 800, height = 600)
 ts.plot(h1, col = c("blue","red","red"), lty = c(1,2,2))
+# dev.off()
+
 
 # Standard deviation of GDP residuals
 # Get posterior draws
@@ -147,12 +150,15 @@ sd_u_gdp <- ts(sd_gdp[,1], start = c(1995,3), frequency = 4)
 sd_l_gdp <- ts(sd_gdp[,3], start = c(1995,3), frequency = 4)
 
 h2 <- ts.intersect(mean_sd_gdp, sd_u_gdp, sd_l_gdp)  
+# png("GDP_volatility.png", width = 800, height = 600)
 ts.plot(h2, col = c("blue","red","red"), lty = c(1,2,2))
+# dev.off()
+
 
 # Standard deviation of oil price residuals
 # Get posterior draws
 sd_oilp <- sqrt(fit$H.draws[3, aux+2, ])
-sd_oilp <- t(apply(sd_oil, 1, function(z) c(mean(z), 
+sd_oilp <- t(apply(sd_oilp, 1, function(z) c(mean(z), 
                                            quantile(z, c(0.16, 0.84)))[c(2, 1, 3)]))
 
 mean_sd_oilp <- ts(sd_oilp[,2], start = c(1995,3), frequency = 4)
@@ -160,5 +166,6 @@ sd_u_oilp <- ts(sd_oilp[,1], start = c(1995,3), frequency = 4)
 sd_l_oilp <- ts(sd_oilp[,3], start = c(1995,3), frequency = 4)
 
 h2 <- ts.intersect(mean_sd_oilp, sd_u_oilp, sd_l_oilp)  
+# png("Oil_volatility.png", width = 800, height = 600)
 ts.plot(h2, col = c("blue","red","red"), lty = c(1,2,2))
-
+# dev.off()
